@@ -1,5 +1,5 @@
-import { memo, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { memo, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
 
 interface StepItem {
   id: string;
@@ -77,8 +77,9 @@ const Skills = memo(function Skills() {
   const top = useTransform(position, v => v + '%');
   const left = useTransform(position, v => markerX(v) + '%');
   const clipPath = useTransform(position, v => 'inset(0 0 ' + (100 - v) + '% 0)');
-  // Cards reveal via whileInView
-  // track scroll drives SVG route and marker
+  const stage = useTransform(position, value => Math.min(processSteps.length, Math.floor((value + 12.5) / 25)));
+  const [reached, setReached] = useState(stage.get());
+  useMotionValueEvent(stage, 'change', setReached);
   return (
     <section id="skills" dir="rtl" className="overflow-hidden bg-transparent px-4 py-20 text-[#d6fff4]">
       <div className="text-center">
@@ -102,8 +103,8 @@ const Skills = memo(function Skills() {
             <li key={step.id} className="relative grid min-h-[24rem] grid-rows-2 md:min-h-[22rem]">
               <motion.div
                 initial={reduce ? false : 'hidden'}
-                whileInView="shown"
-                viewport={{ once: true, amount: 0.15 }}
+                animate={reduce || reached > i ? 'shown' : 'hidden'}
+
                 variants={reduce ? undefined : assemble}
                 transition={{ duration: reduce ? 0 : .3 }}
                 className={'relative row-start-2 flex w-[87%] flex-col justify-start pt-4 pb-3 md:w-[53%] ' + (i % 2 ? 'justify-self-start' : 'justify-self-end')}>

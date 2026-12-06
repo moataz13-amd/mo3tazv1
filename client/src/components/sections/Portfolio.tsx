@@ -223,17 +223,13 @@ const Carousel3DSection = memo(function Carousel3DSection({
 
   // Pre-compute visible cards array (max 3 at a time) – avoids work inside render
   const visibleCards = useMemo(() => {
-    const result: { project: Project; offset: number; isActive: boolean }[] = [];
-    for (let i = 0; i < total; i++) {
-      let diff = i - currentIndex;
-      if (diff > Math.floor(total / 2)) diff -= total;
-      if (diff < -Math.floor(total / 2)) diff += total;
-      if (Math.abs(diff) <= 1) {
-        result.push({ project: items[i], offset: diff, isActive: diff === 0 });
-      }
-    }
-    // sort so active card renders last (on top in DOM = on top visually)
-    return result.sort((a, b) => Math.abs(a.offset) - Math.abs(b.offset)).reverse();
+    if (!total) return [];
+    const active = currentIndex % total;
+    const offsets = total === 1 ? [0] : total === 2 ? [active === 0 ? 1 : -1, 0] : [-1, 1, 0];
+    return offsets.map(offset => {
+      const index = (active + offset + total) % total;
+      return { project: items[index], index, offset, isActive: offset === 0 };
+    });
   }, [currentIndex, items, total]);
 
   return (
@@ -286,7 +282,7 @@ const Carousel3DSection = memo(function Carousel3DSection({
             className="relative w-full max-w-[960px] h-[230px] sm:h-[340px] md:h-[480px] lg:h-[540px] flex items-center justify-center"
             style={{ perspective: '1200px' }}
           >
-            {visibleCards.map(({ project, offset, isActive }) => (
+            {visibleCards.map(({ project, index, offset, isActive }) => (
               <CarouselCard
                 key={project.id}
                 project={project}
@@ -297,7 +293,7 @@ const Carousel3DSection = memo(function Carousel3DSection({
                 onNext={handleNext}
                 onNavigate={handleNavigate}
                 folderMode={folderMode}
-                itemIndex={items.findIndex((item) => item.id === project.id)}
+                itemIndex={index}
               />
             ))}
           </div>
@@ -394,7 +390,7 @@ function FolderArtwork({ project, itemIndex }: { project: Project; itemIndex: nu
       {project.description && <span className="project-folder-description">{project.description}</span>}
       <span className="project-folder-sheets" aria-hidden="true">
         {previews.map((src, index) => (
-          <img key={`${src}-${index}`} src={src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'low'} className={`project-folder-sheet project-folder-sheet-${index}`} onError={(event) => {
+          <img key={`${src}-${index}`} src={src} alt="" loading="lazy" decoding="async" className={`project-folder-sheet project-folder-sheet-${index}`} onError={(event) => {
             const image = event.currentTarget;
             if (project.cover_image && image.dataset.fallback !== 'true') {
               image.dataset.fallback = 'true';

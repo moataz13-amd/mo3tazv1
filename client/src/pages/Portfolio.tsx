@@ -51,17 +51,19 @@ export default function Portfolio() {
 
     (window as any).lenis = lenis;
 
+    let frame: number;
+    let navigationTimer: ReturnType<typeof setTimeout> | undefined;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frame = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     // Handle scroll from navigation state (e.g. returning from project page)
     const targetSection = (location.state as { scrollTo?: string })?.scrollTo;
     if (targetSection) {
-      setTimeout(() => {
+      navigationTimer = setTimeout(() => {
         if (targetSection === 'home') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           lenis.scrollTo(0, { duration: 1.2 });
@@ -77,6 +79,8 @@ export default function Portfolio() {
     }
 
     return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(navigationTimer);
       lenis.destroy();
       (window as any).lenis = undefined;
     };

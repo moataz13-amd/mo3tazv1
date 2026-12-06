@@ -2,61 +2,97 @@
   font-family: 'Milan Display', 'Cairo', 'Inter', 'Outfit', sans-serif !important;
 }
 
-/* Sahara Bold — Arabic display font */
+.font-heading {
+  font-family: 'Milan Display', 'Sahara Bold', 'Cairo', 'Inter', sans-serif;
+}
+
+.section-heading-subtitle {
+  font-family: 'Sahara Bold', 'Cairo', 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  color: #082127;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: #fff2c6;
+  border: 2px solid #082127;
+  box-shadow: 3px 3px 0 #082127, 5px 5px 0 #26effd;
+  transform: rotate(1.5deg);
+  margin-bottom: 1rem;
+}
+
+.section-heading-subtitle::before {
+  content: '✳';
+  color: #ff3f68;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.section-heading-title {
+  font-family: 'Milan Display', 'Sahara Bold', 'Cairo', 'Inter', sans-serif;
+  font-weight: 900;
+  line-height: 1.25;
+  text-shadow: 3px 4px 0 #082127;
+}
+
+/* Elgharib Tajarib Taweel Medium — Arabic UI font (replaces Sahara Bold) */
 @font-face {
   font-family: 'Sahara Bold';
-  src: url('./assets/font/Sahara-Bold.woff') format('woff');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Medium.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* Milan Display Black Swashes — Latin / English font */
+/* Elgharib Tajarib Taweel Black — Display & UI font (replaces Milan Display) */
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Milan Display';
-  src: url('./assets/font/Milan Display Black Swashes.woff2') format('woff2');
+  src: url('./assets/font/Elgharib-Tajarib-Taweel-Black.woff2') format('woff2');
   font-weight: 900;
   font-style: normal;
   font-display: swap;

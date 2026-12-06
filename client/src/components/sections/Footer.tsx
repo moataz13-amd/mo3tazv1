@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useSettingsStore } from '../../store';
 import type { ReactNode } from 'react';
@@ -76,8 +77,14 @@ const SOCIAL_ICONS: Record<string, ReactNode> = {
 
 const Footer = memo(function Footer() {
   const settings = useSettingsStore((state) => state.settings);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const handleScroll = (id: string) => {
+    if (location.pathname !== '/') {
+      navigate('/', { state: { scrollTo: id } });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       if ((window as any).lenis) {
@@ -108,19 +115,17 @@ const Footer = memo(function Footer() {
           {/* Top CTA Area */}
           <div className="text-center mb-6">
             <h4 
-              className="text-sm md:text-base font-black mb-1 opacity-80"
-              style={{ fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif" }}
+              className="font-heading text-sm md:text-base font-black mb-1 opacity-80"
             >
               جاهز للبداية..؟
             </h4>
             <h2 
-              className="text-3xl sm:text-4xl md:text-5xl font-black mb-2 tracking-tight text-black"
-              style={{ fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif" }}
+              className="font-heading text-3xl sm:text-4xl md:text-5xl font-black mb-2 tracking-tight text-black leading-[1.25]"
             >
               إصنع أثرك اليوم...
             </h2>
             <p 
-              className="text-xs md:text-sm font-bold opacity-70 mb-6 text-black"
+              className="text-xs md:text-sm font-bold opacity-75 mb-6 text-black"
               style={{ fontFamily: "'Sahara Bold', 'Inter', sans-serif" }}
             >
               حول فكرتك الآن...تواصل الآن

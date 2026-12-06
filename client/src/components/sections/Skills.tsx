@@ -1,5 +1,5 @@
 import { memo, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 interface StepItem {
   id: string;
@@ -39,111 +39,92 @@ const processSteps: StepItem[] = [
   },
 ];
 
+// Equal vertical intervals and horizontal control points keep the tangents continuous.
+const turns = [6, 27, 74, 26, 73, 94];
+const levels = [0, 12.5, 37.5, 62.5, 87.5, 100];
+const route = turns.slice(1).reduce((path, x, i) => {
+  const third = (levels[i + 1] - levels[i]) / 3;
+  return path + ' C' + turns[i] + ' ' + (levels[i] + third) + ' ' +
+    x + ' ' + (levels[i + 1] - third) + ' ' + x + ' ' + levels[i + 1];
+}, 'M6 0');
+
+function markerX(y: number) {
+  const i = Math.max(0, levels.slice(1).findIndex(end => y <= end));
+  const t = (y - levels[i]) / (levels[i + 1] - levels[i]);
+  return turns[i] + (turns[i + 1] - turns[i]) * t * t * (3 - 2 * t);
+}
+const assemble = {
+  hidden: { opacity: 0 },
+  shown: { opacity: 1, transition: { staggerChildren: 0.055 } },
+};
+
+const piece = {
+  hidden: (side: number) => ({
+    opacity: 0, x: side * 24, y: side ? 3 : 16, rotate: side * 5, scale: 0.9,
+  }),
+  shown: {
+    opacity: 1, x: 0, y: 0, rotate: 0, scale: 1,
+    transition: { type: 'spring' as const, stiffness: 240, damping: 22 },
+  },
+};
+
 const Skills = memo(function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '100px' });
-
+  const reduce = useReducedMotion();
+  const track = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start 80%', 'end 80%'] });
+  const spring = useSpring(scrollYProgress, { stiffness: 170, damping: 20, mass: 0.65 });
+  const position = useTransform(reduce ? scrollYProgress : spring, v => Math.min(100, Math.max(0, v * 100)));
+  const top = useTransform(position, v => v + '%');
+  const left = useTransform(position, v => markerX(v) + '%');
+  const clipPath = useTransform(position, v => 'inset(0 0 ' + (100 - v) + '% 0)');
+  // Cards reveal via whileInView
+  // track scroll drives SVG route and marker
   return (
-    <section id="skills" className="py-12 md:py-20 px-6 relative overflow-hidden" dir="rtl">
-      {/* Ambient glow backdrop */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(38,239,253,0.03)_0%,transparent_70%)] pointer-events-none" />
-
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 30 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.35 }}
-        className="max-w-5xl mx-auto relative"
-      >
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div
-            className="mb-3 text-base md:text-lg font-bold tracking-wider"
-            style={{
-              color: '#26EFFD',
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-            }}
-          >
-            خطوات التنفيذ
-          </div>
-          <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight"
-            style={{
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-              fontWeight: 900,
-            }}
-          >
-            منهجية <span style={{ color: '#26EFFD' }}>العمل</span>
-          </h2>
+    <section id="skills" dir="rtl" className="overflow-hidden bg-transparent px-4 py-20 text-[#d6fff4]">
+      <div className="text-center">
+        <div className="section-heading-subtitle">
+          كيف نعمل
         </div>
-
-        {/* Steps Container */}
-        <div className="relative">
-          {/* Vertical Timeline Line */}
-          <div
-            className="absolute right-[122px] md:right-[198px] top-[48px] md:top-[67px] bottom-[48px] md:bottom-[67px] w-[1.5px] pointer-events-none"
-            style={{
-              background: 'linear-gradient(to bottom, #26EFFD, #0c5a6b)',
-            }}
-          />
-
-          {/* Steps List */}
-          <div className="flex flex-col">
-          {processSteps.map((item, i) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
-              className="flex items-start gap-4 md:gap-8 relative py-8 md:py-12 border-b border-[#0c5a6b]/20 last:border-0 group"
-            >
-              {/* Right Column (Large Gradient Number) */}
-              <div
-                className="w-[90px] md:w-[150px] text-5xl md:text-7xl font-black select-none text-right leading-none mt-0"
-                style={{
-                  fontFamily: "'Milan Display', 'Outfit', sans-serif",
-                  fontWeight: 900,
-                  background: 'linear-gradient(180deg, #26EFFD 0%, #06404d 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                {item.number}
-              </div>
-
-              {/* Middle Column (Dot Container) */}
-              <div className="w-8 flex flex-col items-center justify-start self-stretch relative">
-                {/* Glowing Bullet Dot - Centered vertically with the first line of the title text */}
-                <div className="w-3.5 h-3.5 rounded-full bg-[#26EFFD] shadow-[0_0_12px_#26EFFD] border-2 border-[#082127] z-10 mt-[9px] md:mt-[12px]" />
-              </div>
-
-              {/* Left Column (Content): Title + Description */}
-              <div className="flex-1 text-right mt-0">
-                <h3
-                  className="text-2xl md:text-3xl font-black mb-4 text-white transition-colors duration-300 group-hover:text-[#26EFFD] leading-tight"
-                  style={{
-                    fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-                    fontWeight: 900,
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p
-                  className="text-sm md:text-base leading-[2] text-white/50 max-w-2xl"
-                  style={{
-                    fontFamily: "'Sahara Bold', 'Inter', sans-serif",
-                  }}
-                >
-                  {item.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <h2 className="section-heading-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
+          منهجية <span className="text-[#26EFFD]">العمل</span>
+        </h2>
       </div>
-    </motion.div>
-  </section>
+      <ol ref={track} className="relative mx-auto mt-12 grid max-w-5xl auto-rows-fr">
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" strokeWidth="5">
+          <path d={route} stroke="#24443f" vectorEffect="non-scaling-stroke"/>
+          <motion.path d={route} stroke="#63ddc5" vectorEffect="non-scaling-stroke" style={{ clipPath }}/>
+        </svg>
+        <motion.span aria-hidden="true" className="pointer-events-none absolute z-10 size-4 rounded-full border-[3px] border-[#63ddc5] bg-white"
+          style={{ left, top, x: '-50%', y: '-50%' }} />
+        {processSteps.map((step, i) => {
+          const [first, ...rest] = step.title.split(' ');
+          return (
+            <li key={step.id} className="relative grid min-h-[24rem] grid-rows-2 md:min-h-[22rem]">
+              <motion.div
+                initial={reduce ? false : 'hidden'}
+                whileInView="shown"
+                viewport={{ once: true, amount: 0.15 }}
+                variants={reduce ? undefined : assemble}
+                transition={{ duration: reduce ? 0 : .3 }}
+                className={'relative row-start-2 flex w-[87%] flex-col justify-start pt-4 pb-3 md:w-[53%] ' + (i % 2 ? 'justify-self-start' : 'justify-self-end')}>
+              <h3 className="font-heading flex items-center justify-center gap-2 text-center text-2xl font-black sm:text-4xl lg:text-5xl">
+                <motion.span custom={1} variants={reduce ? undefined : piece}>{first}</motion.span>
+                <motion.span className="shrink-0" custom={0} variants={reduce ? undefined : piece}><img src={'/process-' + step.id + '.webp'} alt="" width="448" height="448" loading="lazy" decoding="async"
+                  className="w-14 shrink-0 -rotate-6 rounded-xl border-2 border-white object-cover sm:w-20" /></motion.span>
+                <motion.span custom={-1} variants={reduce ? undefined : piece}>{rest.join(' ')}</motion.span>
+              </h3>
+              <motion.div custom={0} variants={reduce ? undefined : piece}><p className={'mx-auto mt-3 max-w-sm rotate-2 rounded-[2rem] px-5 py-3 text-sm leading-relaxed text-[#082127] ' + ['bg-[#ffeba9]', 'bg-[#cce5ff]', 'bg-[#fbcbdc]', 'bg-[#c7f4dd]'][i]}>
+                {step.description}
+              </p></motion.div>
+            </motion.div></li>
+          );
+        })}
+      </ol>
+    </section>
   );
 });
-
 export default Skills;
+
+
+
+

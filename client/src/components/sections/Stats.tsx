@@ -37,23 +37,18 @@ const StatCard = memo(function StatCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="w-full flex items-center justify-center group"
+      className={`stats-card stats-card-${index} w-full flex items-center justify-center group`}
     >
       <div
-        className="relative w-full h-[370px] sm:h-[390px] md:h-[410px] flex flex-col items-center justify-center p-8 text-center transition-all duration-300 hover:scale-[1.02]"
-        style={{
-          background: 'linear-gradient(180deg, #082127 0%, #082127 100%)',
-          border: '3px solid #26EFFD',
-          borderRadius: '42px',
-        }}
+        className="stats-card-paper relative w-full min-h-[300px] sm:min-h-[340px] flex flex-col items-center justify-center p-7 sm:p-8 text-center"
       >
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-6">
+        <div className="stats-card-icon relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-5">
           <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
             <circle
               cx="50"
               cy="50"
               r="42"
-              stroke="rgba(38, 239, 253, 0.25)"
+              stroke="rgba(8, 33, 39, 0.13)"
               strokeWidth="4"
               fill="transparent"
             />
@@ -61,7 +56,7 @@ const StatCard = memo(function StatCard({
               cx="50"
               cy="50"
               r="42"
-              stroke="#26EFFD"
+              stroke="#082127"
               strokeWidth="4"
               fill="transparent"
               strokeDasharray={strokeDasharray}
@@ -72,15 +67,15 @@ const StatCard = memo(function StatCard({
             />
           </svg>
 
-          <div className="relative z-10 w-full h-full flex items-center justify-center text-[#26EFFD]">
-            <IconComponent className="w-10 h-10 sm:w-11 sm:h-11 text-[#26EFFD]" />
+          <div className="relative z-10 w-full h-full flex items-center justify-center text-[#082127]">
+            <IconComponent className="w-8 h-8 sm:w-9 sm:h-9 text-[#082127]" />
           </div>
         </div>
 
-        <div className="border-b-[2.5px] border-[#26EFFD] pb-1 px-4 mb-5 inline-block">
+        <div className="stats-card-value-wrap pb-1 px-4 mb-4 inline-block">
           <h3
             dir="ltr"
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight"
+            className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#082127] tracking-tight"
             style={{
               fontFamily: "'Milan Display', 'Sahara Bold', sans-serif",
               letterSpacing: '-0.02em',
@@ -91,7 +86,7 @@ const StatCard = memo(function StatCard({
         </div>
 
         <p
-          className="text-base sm:text-lg font-black text-white leading-relaxed"
+          className="text-base sm:text-lg font-black text-[#082127] leading-relaxed"
           style={{
             fontFamily: "'Sahara Bold', 'Milan Display', 'Inter', sans-serif",
           }}
@@ -157,12 +152,9 @@ const Stats = memo(function Stats() {
     <section
       id="stats"
       ref={containerRef}
-      className="py-16 md:py-24 px-6 relative z-10 overflow-hidden"
+      className="stats-section py-16 md:py-24 px-6 relative z-10 overflow-hidden"
       dir="rtl"
     >
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(38,239,253,0.05)_0%,transparent_70%)] pointer-events-none" />
-
       <div className="max-w-5xl mx-auto flex flex-col gap-12 relative z-10">
         {/* Section Heading */}
         <motion.div
@@ -172,14 +164,11 @@ const Stats = memo(function Stats() {
           transition={{ duration: 0.3 }}
           className="text-center"
         >
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight"
-            style={{
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-              fontWeight: 900,
-            }}
-          >
-            أثر يُرى ويُقاس
+          <div className="section-heading-subtitle">
+            أرقام وإنجازات
+          </div>
+          <h2 className="section-heading-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
+            <span className="stats-heading-mark" aria-hidden="true">✳</span> أثر يُرى <span className="text-[#26EFFD]">ويُقاس</span>
           </h2>
         </motion.div>
 
@@ -196,6 +185,23 @@ const Stats = memo(function Stats() {
           ))}
         </div>
       </div>
+      <style>{`
+        .stats-section { --stats-ink: #082127; }
+        .stats-heading-mark { display: inline-block; margin-inline-end: .12em; color: #ff6f91; font-size: .72em; transform: rotate(-12deg); }
+        .stats-card { padding: 5px 7px 9px 5px; }
+        .stats-card-paper { overflow: hidden; isolation: isolate; border: 3px solid var(--stats-ink); border-radius: 32px 24px 34px 26px; background: var(--stats-paper); box-shadow: 7px 7px 0 var(--stats-ink), 11px 11px 0 var(--stats-pop); transform: rotate(var(--stats-tilt)); transition: transform 300ms ease, box-shadow 300ms ease, border-radius 300ms ease; }
+        .stats-card-paper::before { position: absolute; z-index: -1; top: -35px; left: -35px; width: 145px; height: 145px; border: 2px dashed #08212740; border-radius: 50%; content: ''; }
+        .stats-card-paper::after { position: absolute; top: 14px; left: 24px; width: 64px; height: 19px; background: #ffffffa8; content: ''; transform: rotate(-8deg); }
+        .stats-card-0 { --stats-paper: #26effd; --stats-pop: #ffb84d; --stats-tilt: -1deg; }
+        .stats-card-1 { --stats-paper: #fff2c6; --stats-pop: #ff6f91; --stats-tilt: 1deg; }
+        .stats-card-2 { --stats-paper: #b7f5cf; --stats-pop: #9278ff; --stats-tilt: -1deg; }
+        .stats-card:hover .stats-card-paper { border-radius: 24px 34px 26px 36px; box-shadow: 4px 4px 0 var(--stats-ink), 7px 7px 0 var(--stats-pop); transform: rotate(0deg) translateY(-5px); }
+        .stats-card-icon { border: 2px solid var(--stats-ink); border-radius: 50%; background: #ffffff80; }
+        .stats-card-icon svg circle { stroke-width: 3; }
+        .stats-card-value-wrap { border-bottom: 3px solid var(--stats-ink); }
+        @media (max-width: 767px) { .stats-card-paper { min-height: 260px; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .stats-card-paper { transition: none; } }
+      `}</style>
     </section>
   );
 });

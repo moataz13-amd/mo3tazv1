@@ -53,9 +53,14 @@ export default memo(function Logofolio() {
   return (
     <section id="logofolio" aria-labelledby="logofolio-title" className="relative w-full py-16 md:py-24">
       <div className="w-full">
-        <h2 id="logofolio-title" className="mb-8 px-6 text-center text-3xl font-bold text-primary sm:text-4xl md:text-5xl" dir="rtl">
-          لوجوفوليو | <bdi>Logofolio</bdi>
-        </h2>
+        <div className="text-center mb-10 px-6" dir="rtl">
+          <div className="section-heading-subtitle">
+            هويات وشعارات
+          </div>
+          <h2 id="logofolio-title" className="section-heading-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
+            لوجوفوليو <span className="text-[#26EFFD]/60 mx-1">|</span> <bdi className="text-[#26EFFD]">Logofolio</bdi>
+          </h2>
+        </div>
         <div className="logofolio-carousel overflow-hidden" dir="ltr" role="region" aria-label="شعارات العملاء">
           <div className="logofolio-track" style={{ animationDuration: `${slides.length * 5}s` }}>
             {[0, 1].map((copy) => (

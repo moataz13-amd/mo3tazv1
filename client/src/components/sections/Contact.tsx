@@ -93,23 +93,11 @@ const Contact = memo(function Contact() {
       >
         {/* Header */}
         <div className="text-center mb-16">
-          <div
-            className="mb-3 text-base md:text-lg font-bold tracking-wider"
-            style={{
-              color: '#26EFFD',
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-            }}
-          >
+          <div className="section-heading-subtitle">
             تواصل
           </div>
-          <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight"
-            style={{
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-              fontWeight: 900,
-            }}
-          >
-            لنبدأ الإبداع...
+          <h2 className="section-heading-title text-4xl md:text-5xl lg:text-6xl text-white">
+            لنبدأ <span className="text-[#26EFFD]">الإبداع...</span>
           </h2>
         </div>
 

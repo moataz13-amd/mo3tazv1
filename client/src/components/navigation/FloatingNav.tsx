@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, MessageCircle, Download } from 'lucide-react';
-import { useUIStore, useSettingsStore } from '../../store';
+import { Menu, X, MessageCircle } from 'lucide-react';
+import { useUIStore } from '../../store';
 
 const navItems = [
   { id: 'about', label: 'عنّي' },
@@ -11,13 +11,12 @@ const navItems = [
   { id: 'portfolio', label: 'المشاريع' },
 ];
 
-export default function FloatingNav({ projectTitle }: { projectTitle?: string }) {
+export default function FloatingNav() {
   const navigate = useNavigate();
   const location = useLocation();
   const { activeSection, setActiveSection } = useUIStore();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isProjectPage = !!projectTitle || location.pathname.startsWith('/project');
+  const isProjectPage = location.pathname.startsWith('/project');
 
   const scrollToSection = (id: string) => {
     if (isProjectPage) {
@@ -72,13 +71,6 @@ export default function FloatingNav({ projectTitle }: { projectTitle?: string })
 
     return () => observers.forEach((o) => o.disconnect());
   }, [isProjectPage, setActiveSection]);
-
-  // Handle scroll
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Lock body scroll when mobile sidebar is open
   useEffect(() => {
@@ -160,18 +152,8 @@ export default function FloatingNav({ projectTitle }: { projectTitle?: string })
             })}
           </div>
 
-          {/* Logo / Back button — left side in RTL */}
-          <div className="flex items-center gap-4 flex-shrink-0">
-            {isProjectPage && (
-              <button
-                onClick={() => navigate('/')}
-                className="flex items-center gap-2 cursor-pointer text-[rgba(180,220,220,0.7)] hover:text-[#00E5FF] transition-colors"
-                style={{ fontFamily: "'Sahara Bold', 'Inter', sans-serif" }}
-              >
-                <ArrowRight size={18} />
-                <span className="text-[14px] font-medium max-w-[140px] truncate">{projectTitle}</span>
-              </button>
-            )}
+          {/* Logo — left side in RTL */}
+          <div className="flex items-center flex-shrink-0">
             <button
               onClick={() => scrollToSection('home')}
               className="flex items-center cursor-pointer"
@@ -243,18 +225,8 @@ export default function FloatingNav({ projectTitle }: { projectTitle?: string })
             </AnimatePresence>
           </button>
 
-          {/* Logo left / Back button */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            {isProjectPage && (
-              <button
-                onClick={() => navigate('/')}
-                className="flex items-center gap-1.5 cursor-pointer text-[rgba(180,220,220,0.7)] hover:text-[#00E5FF] transition-colors max-w-[120px]"
-                style={{ fontFamily: "'Sahara Bold', 'Inter', sans-serif" }}
-              >
-                <ArrowRight size={16} />
-                <span className="text-[13px] font-medium truncate">{projectTitle}</span>
-              </button>
-            )}
+          {/* Logo left */}
+          <div className="flex items-center flex-shrink-0">
             <button
               onClick={() => { scrollToSection('home'); setMobileMenuOpen(false); }}
               className="flex items-center cursor-pointer"

@@ -36,6 +36,7 @@ const CarouselCard = memo(function CarouselCard({
   onNext,
   onNavigate,
   folderMode = false,
+  itemIndex = 0,
 }: {
   project: Project;
   offset: number;
@@ -43,8 +44,9 @@ const CarouselCard = memo(function CarouselCard({
   isSmallScreen: boolean;
   onPrev: () => void;
   onNext: () => void;
-  onNavigate: (p: Project) => void;
+  onNavigate: (p: Project, themeIndex?: number) => void;
   folderMode?: boolean;
+  itemIndex?: number;
 }) {
   // Responsive transform values for mobile vs desktop
   const xOffset = folderMode ? 100 : isSmallScreen ? 44 : 55;
@@ -56,8 +58,8 @@ const CarouselCard = memo(function CarouselCard({
   const handleClick = useCallback(() => {
     if (offset === -1) onPrev();
     else if (offset === 1) onNext();
-    else if (offset === 0) onNavigate(project);
-  }, [offset, onPrev, onNext, onNavigate, project]);
+    else if (offset === 0) onNavigate(project, itemIndex % 4);
+  }, [offset, onPrev, onNext, onNavigate, project, itemIndex]);
 
   return (
     <motion.button
@@ -76,7 +78,7 @@ const CarouselCard = memo(function CarouselCard({
         ease: [0.25, 0.1, 0.25, 1],   // cubic-bezier – buttery smooth
         duration: 0.55,
       }}
-      className={folderMode ? 'project-folder-carousel-card absolute top-0 w-full h-full select-none cursor-pointer group' : `absolute top-0 w-full max-w-[960px] h-full rounded-[20px] sm:rounded-[32px] md:rounded-[42px] overflow-hidden select-none cursor-pointer group ${
+      className={folderMode ? 'project-folder-carousel-card absolute top-0 w-full h-full select-none cursor-pointer group' : `project-showcase-card absolute top-0 w-full max-w-[960px] h-full rounded-[20px] sm:rounded-[32px] md:rounded-[42px] overflow-hidden select-none cursor-pointer group ${
         isActive
           ? 'border border-white/25 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)]'
           : 'border border-white/10'
@@ -90,7 +92,7 @@ const CarouselCard = memo(function CarouselCard({
       }}
     >
       {/* Image – native lazy + decoding async for off-screen perf */}
-      {folderMode ? <FolderArtwork project={project} /> : <div className="relative w-full h-full bg-[#050B14]">
+      {folderMode ? <FolderArtwork project={project} itemIndex={itemIndex} /> : <div className={`project-showcase-artwork project-showcase-theme-${itemIndex % 4} relative w-full h-full`}>
         <img
           src={project.cover_image}
           alt={project.title}
@@ -98,6 +100,10 @@ const CarouselCard = memo(function CarouselCard({
           loading="lazy"
           decoding="async"
         />
+        <span className="project-showcase-tape" aria-hidden="true" />
+        <span className="project-showcase-index" aria-hidden="true">{String(itemIndex + 1).padStart(2, '0')}</span>
+        <span className="project-showcase-sticker">شغل على أصوله <span aria-hidden="true">✳</span></span>
+        <span className="project-showcase-name">{project.title || project.internal_name || 'مشروع مختار'} <span aria-hidden="true">↗</span></span>
       </div>}
     </motion.button>
   );
@@ -143,8 +149,8 @@ const Carousel3DSection = memo(function Carousel3DSection({
   }, [total]);
 
   const handleNavigate = useCallback(
-    (project: Project) => {
-      navigate(`/project/${project.id}`, { state: { project } });
+    (project: Project, themeIndex = 0) => {
+      navigate(`/project/${project.id}`, { state: { project, themeIndex } });
     },
     [navigate],
   );
@@ -247,20 +253,11 @@ const Carousel3DSection = memo(function Carousel3DSection({
         {/* Header */}
         <div className="text-center">
           {subtitle && (
-            <div
-              className="mb-2 text-xs md:text-sm font-bold tracking-wider uppercase"
-              style={{
-                color: '#26EFFD',
-                fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-              }}
-            >
+            <div className="section-heading-subtitle">
               {subtitle}
             </div>
           )}
-          <h2
-            className="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight flex items-center justify-center gap-3"
-            style={{ fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif" }}
-          >
+          <h2 className="section-heading-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white flex items-center justify-center gap-3">
             {titlePrefix} <span style={{ color: '#26EFFD' }}>{titleHighlight}</span>
           </h2>
         </div>
@@ -300,6 +297,7 @@ const Carousel3DSection = memo(function Carousel3DSection({
                 onNext={handleNext}
                 onNavigate={handleNavigate}
                 folderMode={folderMode}
+                itemIndex={items.findIndex((item) => item.id === project.id)}
               />
             ))}
           </div>
@@ -373,36 +371,40 @@ const Portfolio = memo(function Portfolio() {
         titlePrefix="أعمال"
         titleHighlight="مختارة"
         items={mockupsList}
+        hideText
       />
 
       {/* 2. Featured Projects Section (Main Portfolio Section) */}
-      <Carousel3DSection id="portfolio" subtitle="إبداع يُرى ويُتذكّر" titlePrefix="المشاريع" titleHighlight="المميزة" items={projectsList} folderMode />
+      <Carousel3DSection id="portfolio" subtitle="إبداع يُرى ويُتذكّر" titlePrefix="المشاريع" titleHighlight="المميزة" items={projectsList} folderMode hideText />
     </div>
   );
 });
 
 export default Portfolio;
 
-function FolderArtwork({ project }: { project: Project }) {
+function FolderArtwork({ project, itemIndex }: { project: Project; itemIndex: number }) {
   const previews = (project.images?.length ? project.images : [project.cover_image]).filter(Boolean).slice(0, 4);
+  const title = project.title || project.internal_name || 'غير مسمى';
+  const categoryNumber = String(itemIndex + 1).padStart(2, '0');
   return (
-    <span className="project-folder project-folder-large">
-                <span className="project-folder-title">{project.title || project.internal_name || 'غير مسمى'}</span>
-                <svg className="project-folder-back" viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M17 2 H156 Q169 2 174 16 L183 32 H283 Q298 32 298 47 V213 Q298 228 283 228 H17 Q2 228 2 213 V17 Q2 2 17 2 Z" />
-                </svg>
-                <span className="project-folder-sheets" aria-hidden="true">
-                  {previews.map((src, index) => (
-                    <img key={`${src}-${index}`} src={src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'low'} className={`project-folder-sheet project-folder-sheet-${index}`} onError={(event) => {
-                      const image = event.currentTarget;
-                      if (project.cover_image && image.dataset.fallback !== 'true') {
-                        image.dataset.fallback = 'true';
-                        image.src = project.cover_image;
-                      }
-                    }} />
-                  ))}
-                </span>
-                <span className="project-folder-front" aria-hidden="true" />
+    <span className={`project-folder project-folder-large project-folder-theme-${itemIndex % 4}`}>
+      <span className="project-folder-index" aria-hidden="true">{categoryNumber}</span>
+      <span className="project-folder-label">ملف أعمال <span>✳</span></span>
+      <span className="project-folder-title">{title}</span>
+      {project.description && <span className="project-folder-description">{project.description}</span>}
+      <span className="project-folder-sheets" aria-hidden="true">
+        {previews.map((src, index) => (
+          <img key={`${src}-${index}`} src={src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'low'} className={`project-folder-sheet project-folder-sheet-${index}`} onError={(event) => {
+            const image = event.currentTarget;
+            if (project.cover_image && image.dataset.fallback !== 'true') {
+              image.dataset.fallback = 'true';
+              image.src = project.cover_image;
+            }
+          }} />
+        ))}
+      </span>
+      <span className="project-folder-doodle" aria-hidden="true">✳</span>
+      <span className="project-folder-cta">افتح وشوف <span aria-hidden="true">↗</span></span>
     </span>
   );
 }

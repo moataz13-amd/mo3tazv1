@@ -74,22 +74,11 @@ const About = memo(function About() {
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-16"
         >
-          <div
-            className="mb-4 text-base md:text-lg font-bold tracking-wider"
-            style={{
-              color: '#26EFFD',
-              fontFamily: "'Sahara Bold', 'Inter', sans-serif",
-            }}
-          >
+          <div className="section-heading-subtitle">
             {sectionTitle}
           </div>
           <h2
-            className="text-xl md:text-4xl lg:text-5xl leading-tight"
-            style={{
-              fontFamily: "'Milan Display', 'Sahara Bold', 'Inter', sans-serif",
-              fontWeight: 900,
-              color: '#FFFFFF',
-            }}
+            className="section-heading-title text-2xl sm:text-3xl md:text-5xl lg:text-[3.25rem] text-white"
           >
             {isDefaultHeading ? (
               <>

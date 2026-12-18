@@ -14,6 +14,14 @@
   width: 100%;
   min-height: 88svh;
   padding-top: 8svh;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.radial-carousel-stage.is-dragging {
+  cursor: grabbing;
 }
 
 .radial-carousel-card {
@@ -25,7 +33,7 @@
   background: #082127;
   transform-origin: 50% 100%;
   box-shadow: 0 20px 40px #0004;
-  pointer-events: none;
+  cursor: inherit;
 }
 
 .radial-carousel-card img {

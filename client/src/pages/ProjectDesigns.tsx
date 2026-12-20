@@ -12,6 +12,7 @@ import {
 import { projectsAPI } from '../lib/api';
 import FloatingNav from '../components/navigation/FloatingNav';
 import Footer from '../components/sections/Footer';
+import ScribbleFill from '../components/ui/ScribbleFill';
 import '../components/sections/ProjectFolders.css';
 import type { Project } from '../types';
 
@@ -146,9 +147,10 @@ export default function ProjectDesigns() {
           <button
             type="button"
             onClick={() => navigate('/', { state: { scrollTo: 'portfolio' } })}
-            className="project-detail-btn"
+            className="project-detail-btn scribble-hover"
             style={{ fontFamily: "'Sahara Bold', 'Cairo', 'Inter', sans-serif" }}
           >
+            <ScribbleFill />
             <ArrowRight size={16} />
             <span>رجوع للمشاريع</span>
           </button>
@@ -240,9 +242,10 @@ export default function ProjectDesigns() {
                       href={project.live_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-detail-btn project-detail-btn-dark"
+                      className="project-detail-btn project-detail-btn-dark scribble-hover"
                       style={{ fontFamily: "'Sahara Bold', 'Cairo', 'Inter', sans-serif" }}
                     >
+                      <ScribbleFill />
                       <span>معاينة المشروع</span>
                       <ExternalLink size={15} />
                     </a>
@@ -254,9 +257,10 @@ export default function ProjectDesigns() {
                       onClick={() =>
                         setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))
                       }
-                      className="project-detail-btn"
+                      className="project-detail-btn scribble-hover"
                       style={{ fontFamily: "'Sahara Bold', 'Cairo', 'Inter', sans-serif" }}
                     >
+                      <ScribbleFill />
                       <ArrowUpDown size={15} />
                       <span>{sortOrder === 'asc' ? 'الأقدم أولاً' : 'الأحدث أولاً'}</span>
                     </button>
@@ -286,8 +290,9 @@ export default function ProjectDesigns() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.06, 0.36), duration: 0.4 }}
                 onClick={() => setLightboxIndex(index)}
-                className={`project-detail-card project-showcase-theme-${index % 4} break-inside-avoid`}
+                className={`project-detail-card scribble-hover project-showcase-theme-${index % 4} break-inside-avoid`}
               >
+                <ScribbleFill />
                 <div className="project-detail-card-inner">
                   <span className="project-detail-card-tape" aria-hidden="true" />
                   <span className="project-detail-card-index">

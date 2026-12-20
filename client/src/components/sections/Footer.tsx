@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useSettingsStore } from '../../store';
+import ScribbleFill from '../ui/ScribbleFill';
 import type { ReactNode } from 'react';
 
 const SOCIAL_ICONS: Record<string, ReactNode> = {
@@ -136,9 +137,10 @@ const Footer = memo(function Footer() {
               onClick={() => handleScroll('contact')}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="px-10 py-2.5 bg-white/85 text-black border border-white/30 backdrop-blur-xl rounded-full font-black text-lg sm:text-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all cursor-pointer"
-              style={{ fontFamily: "'Milan Display', 'Sahara Bold', sans-serif" }}
+              className="scribble-hover px-10 py-2.5 bg-white/85 text-black border border-white/30 backdrop-blur-xl rounded-full font-black text-lg sm:text-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all cursor-pointer"
+              style={{ fontFamily: "'Milan Display', 'Sahara Bold', sans-serif", '--scribble-color': '#fff2c6' } as React.CSSProperties}
             >
+              <ScribbleFill />
               تواصل
             </motion.button>
           </div>

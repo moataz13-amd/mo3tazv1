@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { servicesAPI } from '../../lib/api';
 import type { Service } from '../../types';
+import ScribbleFill from '../ui/ScribbleFill';
 
 const defaultServices: Service[] = [
   {
@@ -80,12 +81,14 @@ const Services = memo(function Services() {
                   initial={{ opacity: 0, y: 40 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
-                  className="relative overflow-hidden rounded-[40px] md:rounded-[50px] p-10 md:py-8 md:px-14 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 min-h-[340px] md:h-[440px] transition-all duration-300 hover:scale-[1.01]"
+                  className="scribble-hover relative overflow-hidden rounded-[40px] md:rounded-[50px] p-10 md:py-8 md:px-14 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 min-h-[340px] md:h-[440px] transition-all duration-300 hover:scale-[1.01]"
                   style={{
                     background: isOdd ? '#26EFFD' : '#FFFFFF',
                     boxShadow: isOdd ? '0 10px 30px rgba(38,239,253,0.15)' : '0 10px 30px rgba(255,255,255,0.08)',
-                  }}
+                    '--scribble-color': isOdd ? '#fff2c6' : '#26EFFD',
+                  } as React.CSSProperties}
                 >
+                  <ScribbleFill />
                   {/* Large semi-transparent background number */}
                   <div
                     className="absolute top-[-10px] left-[-5px] md:top-[-25px] md:left-[-15px] text-[6rem] md:text-[9rem] lg:text-[11rem] select-none pointer-events-none leading-none"

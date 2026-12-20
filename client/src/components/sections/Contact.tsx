@@ -7,6 +7,7 @@ import { Mail, Phone, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { messagesAPI } from '../../lib/api';
 import { useSettingsStore } from '../../store';
+import ScribbleFill from '../ui/ScribbleFill';
 
 const schema = z.object({
   name: z.string().min(2, 'الاسم يجب أن يكون ثنائي على الأقل'),
@@ -115,9 +116,10 @@ const Contact = memo(function Contact() {
             >
               {/* Text Column */}
               <div
-                className={`flex-1 p-3.5 flex flex-col justify-center relative ${tab.bgClass}`}
-                style={{ minHeight: '76px' }}
+                className={`scribble-hover flex-1 p-3.5 flex flex-col justify-center relative ${tab.bgClass}`}
+                style={{ minHeight: '76px', '--scribble-color': '#ffffff' } as React.CSSProperties}
               >
+                <ScribbleFill />
                 {/* Diagonal Arrow Icon */}
                 <span className={`absolute top-2.5 left-2.5 ${tab.arrowColor}`}>
                   <svg
@@ -286,12 +288,14 @@ const Contact = memo(function Contact() {
                     disabled={isSubmitting}
                     whileHover={{ scale: 1.01, y: 1 }}
                     whileTap={{ scale: 0.99 }}
-                    className="w-full py-5 inline-flex items-center justify-center gap-3 bg-[#00E5FF]/75 text-black border border-white/30 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all duration-150 select-none whitespace-nowrap cursor-pointer text-lg font-black"
+                    className="scribble-hover w-full py-5 inline-flex items-center justify-center gap-3 bg-[#00E5FF]/75 text-black border border-white/30 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all duration-150 select-none whitespace-nowrap cursor-pointer text-lg font-black"
                     style={{
                       borderRadius: '9999px',
                       fontFamily: "'Sahara Bold', 'Inter', sans-serif",
-                    }}
+                      '--scribble-color': '#fff2c6',
+                    } as React.CSSProperties}
                   >
+                    <ScribbleFill />
                     {isSubmitting ? (
                       <>
                         <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin" />
@@ -357,11 +361,13 @@ const Contact = memo(function Contact() {
                 onClick={() => setIsSubmitSuccess(false)}
                 whileHover={{ scale: 1.03, y: 1 }}
                 whileTap={{ scale: 0.97 }}
-                className="mt-8 px-8 py-3 bg-[#F3F4F6] text-black border border-white/30 backdrop-blur-xl rounded-full font-black text-sm shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all cursor-pointer"
+                className="scribble-hover mt-8 px-8 py-3 bg-[#F3F4F6] text-black border border-white/30 backdrop-blur-xl rounded-full font-black text-sm shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all cursor-pointer"
                 style={{
                   fontFamily: "'Sahara Bold', 'Inter', sans-serif",
-                }}
+                  '--scribble-color': '#26EFFD',
+                } as React.CSSProperties}
               >
+                <ScribbleFill />
                 أرسل رسالة أخرى
               </motion.button>
             </motion.div>

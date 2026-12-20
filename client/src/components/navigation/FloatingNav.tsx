@@ -3,12 +3,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { useUIStore } from '../../store';
+import ScribbleFill from '../ui/ScribbleFill';
 
 const navItems = [
   { id: 'about', label: 'عنّي' },
   { id: 'services', label: 'الخدمات' },
   { id: 'skills', label: 'منهجية العمل' },
   { id: 'portfolio', label: 'المشاريع' },
+  { id: 'stats', label: 'الإنجازات' },
 ];
 
 export default function FloatingNav() {
@@ -84,52 +86,51 @@ export default function FloatingNav() {
 
   return (
     <>
-      {/* Desktop floating pill navbar */}
+      {/* Desktop floating pill navbar + standalone CTA */}
       <motion.nav
         initial={{ opacity: 0, y: -40, x: '-50%' }}
         animate={{ opacity: 1, y: 0, x: '-50%' }}
         transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-6 left-1/2 w-[90%] max-w-4xl z-50 hidden md:block"
+        className="fixed top-6 left-1/2 w-[94%] max-w-[1080px] z-50 hidden md:flex items-center justify-center gap-3"
         dir="rtl"
       >
+        {/* Standalone CTA Button — next to navbar (لنتحدث) */}
+        <motion.button
+          whileHover={{ scale: 1.03, y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => scrollToSection('contact')}
+          className="scribble-hover flex-shrink-0 cursor-pointer inline-flex items-center justify-center bg-[#00E5FF]/80 text-black border border-white/30 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] hover:shadow-[0_10px_28px_rgba(0,229,255,0.25)] transition-all duration-150 leading-none select-none whitespace-nowrap h-16 px-9 rounded-full"
+          style={{
+            fontSize: '18px',
+            fontWeight: 900,
+            fontFamily: "'Sahara Bold', 'Inter', sans-serif",
+            '--scribble-color': '#fff2c6',
+          } as React.CSSProperties}
+        >
+          <ScribbleFill />
+          لنتحدث
+        </motion.button>
+
+        {/* Main Navbar Pill (Links + Logo) */}
         <div
-          className="w-full rounded-full px-10 md:px-12 flex items-center justify-between border border-white/10 bg-dark-950/20 backdrop-blur-md h-16 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)]"
-          style={{ 
-            padding: '10px 12px 10px 12px',
+          className="w-fit rounded-full px-5 lg:px-7 flex items-center justify-between gap-5 lg:gap-7 border border-white/10 bg-dark-950/20 backdrop-blur-md h-16 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)]"
+          style={{
             background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)',
           }}
         >
-          {/* CTA Button — right side in RTL (لنتحدث) */}
-          <motion.button
-            whileHover={{ scale: 1.02, x: 2, y: 2 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => scrollToSection('contact')}
-            className="flex-shrink-0 cursor-pointer inline-flex items-center justify-center bg-[#00E5FF]/75 text-black border border-white/30 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-all duration-150 leading-none select-none whitespace-nowrap"
-            style={{
-              width: '160px',
-              height: '50px',
-              fontSize: '18px',
-              fontWeight: 900,
-              borderRadius: '100px',
-              fontFamily: "'Sahara Bold', 'Inter', sans-serif",
-            }}
-          >
-            لنتحدث
-          </motion.button>
-
-          {/* Nav Links — center */}
-          <div className="flex items-center gap-7">
+          {/* Nav Links — right side in RTL */}
+          <div className="flex items-center gap-1 lg:gap-3">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="relative text-[14px] font-medium transition-all duration-300 cursor-pointer"
+                  className="nav-pill-link text-[15px] font-bold cursor-pointer"
                   style={{
                     color: isActive
-                      ? '#00DFFF'
-                      : 'rgba(180, 220, 220, 0.65)',
+                      ? '#00E5FF'
+                      : 'rgba(235, 250, 250, 0.9)',
                     textShadow: isActive
                       ? '0 0 12px rgba(0,191,255,0.5)'
                       : 'none',
@@ -137,16 +138,16 @@ export default function FloatingNav() {
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) {
-                      e.currentTarget.style.color = 'rgba(200, 240, 240, 0.9)';
+                      e.currentTarget.style.color = '#FFFFFF';
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive) {
-                      e.currentTarget.style.color = 'rgba(180, 220, 220, 0.65)';
+                      e.currentTarget.style.color = 'rgba(235, 250, 250, 0.9)';
                     }
                   }}
                 >
-                  {item.label}
+                  <span className="nav-pill-label">{item.label}</span>
                 </button>
               );
             })}
@@ -281,6 +282,7 @@ export default function FloatingNav() {
                   { id: 'services', label: 'الخدمات' },
                   { id: 'skills', label: 'منهجية العمل' },
                   { id: 'portfolio', label: 'المشاريع' },
+                  { id: 'stats', label: 'الإنجازات' },
                   { id: 'contact', label: 'تواصل' },
                 ].map((item, i) => {
                   const isActive = activeSection === item.id;
@@ -326,7 +328,7 @@ export default function FloatingNav() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => { scrollToSection('contact'); setMobileMenuOpen(false); }}
-                  className="w-full py-3.5 flex items-center justify-center gap-2.5 cursor-pointer font-black text-base"
+                  className="scribble-hover w-full py-3.5 flex items-center justify-center gap-2.5 cursor-pointer font-black text-base"
                   style={{
                     background: '#00E5FF',
                     color: '#000',
@@ -335,8 +337,10 @@ export default function FloatingNav() {
                     boxShadow: '0 8px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.3)',
                     fontFamily: "'Sahara Bold', 'Inter', sans-serif",
                     fontSize: '16px',
-                  }}
+                    '--scribble-color': '#fff2c6',
+                  } as React.CSSProperties}
                 >
+                  <ScribbleFill />
                   <MessageCircle size={16} />
                   لنتحدث
                 </motion.button>

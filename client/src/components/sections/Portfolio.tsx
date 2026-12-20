@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
 import { projectsAPI } from '../../lib/api';
 import type { Project } from '../../types';
-import ScribbleFill from '../ui/ScribbleFill';
 import './ProjectFolders.css';
 
 const AUTOPLAY_DURATION = 5000;
@@ -93,8 +92,7 @@ const CarouselCard = memo(function CarouselCard({
       }}
     >
       {/* Image – native lazy + decoding async for off-screen perf */}
-      {folderMode ? <FolderArtwork project={project} itemIndex={itemIndex} /> : <div className={`project-showcase-artwork project-showcase-theme-${itemIndex % 4} scribble-hover scribble-hover-group relative w-full h-full`}>
-        <ScribbleFill />
+      {folderMode ? <FolderArtwork project={project} itemIndex={itemIndex} /> : <div className={`project-showcase-artwork project-showcase-theme-${itemIndex % 4} relative w-full h-full`}>
         <img
           src={project.cover_image}
           alt={project.title}
@@ -105,10 +103,7 @@ const CarouselCard = memo(function CarouselCard({
         <span className="project-showcase-tape" aria-hidden="true" />
         <span className="project-showcase-index" aria-hidden="true">{String(itemIndex + 1).padStart(2, '0')}</span>
         <span className="project-showcase-sticker">شغل على أصوله <span aria-hidden="true">✳</span></span>
-        <span className="project-showcase-name scribble-hover scribble-hover-group">
-          <ScribbleFill />
-          {project.title || project.internal_name || 'مشروع مختار'} <span aria-hidden="true">↗</span>
-        </span>
+        <span className="project-showcase-name">{project.title || project.internal_name || 'مشروع مختار'} <span aria-hidden="true">↗</span></span>
       </div>}
     </motion.button>
   );
@@ -388,8 +383,7 @@ function FolderArtwork({ project, itemIndex }: { project: Project; itemIndex: nu
   const title = project.title || project.internal_name || 'غير مسمى';
   const categoryNumber = String(itemIndex + 1).padStart(2, '0');
   return (
-    <span className={`project-folder scribble-host project-folder-large project-folder-theme-${itemIndex % 4}`}>
-      <ScribbleFill className="scribble-fill" />
+    <span className={`project-folder project-folder-large project-folder-theme-${itemIndex % 4}`}>
       <span className="project-folder-index" aria-hidden="true">{categoryNumber}</span>
       <span className="project-folder-label">ملف أعمال <span>✳</span></span>
       <span className="project-folder-title">{title}</span>
@@ -406,10 +400,7 @@ function FolderArtwork({ project, itemIndex }: { project: Project; itemIndex: nu
         ))}
       </span>
       <span className="project-folder-doodle" aria-hidden="true">✳</span>
-      <span className="project-folder-cta scribble-hover">
-        <ScribbleFill />
-        افتح وشوف <span aria-hidden="true">↗</span>
-      </span>
+      <span className="project-folder-cta">افتح وشوف <span aria-hidden="true">↗</span></span>
     </span>
   );
 }

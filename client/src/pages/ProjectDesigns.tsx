@@ -290,9 +290,8 @@ export default function ProjectDesigns() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.06, 0.36), duration: 0.4 }}
                 onClick={() => setLightboxIndex(index)}
-                className={`project-detail-card scribble-hover project-showcase-theme-${index % 4} break-inside-avoid`}
+                className={`project-detail-card project-showcase-theme-${index % 4} break-inside-avoid`}
               >
-                <ScribbleFill />
                 <div className="project-detail-card-inner">
                   <span className="project-detail-card-tape" aria-hidden="true" />
                   <span className="project-detail-card-index">

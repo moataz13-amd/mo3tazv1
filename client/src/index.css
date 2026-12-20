@@ -93,13 +93,7 @@
 .scribble-host:hover > .scribble-svg .scribble-svg-snake,
 .scribble-host:focus-visible > .scribble-svg .scribble-svg-snake,
 .group:hover .scribble-hover-group .scribble-svg-snake,
-.stats-card:hover .scribble-svg .scribble-svg-snake,
-.project-folder-carousel-card:focus-visible .scribble-svg .scribble-svg-snake,
-.project-folder:hover .project-folder-cta .scribble-svg-snake,
-.project-folder-carousel-card:focus-visible .project-folder-cta .scribble-svg-snake,
-.project-showcase-card:hover .scribble-hover-group .scribble-svg-snake,
-.project-showcase-card:focus-visible .scribble-hover-group .scribble-svg-snake,
-.project-detail-card:hover > .scribble-svg .scribble-svg-snake {
+.stats-card:hover .scribble-svg .scribble-svg-snake {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
@@ -109,13 +103,7 @@
 .scribble-host:hover > .scribble-svg .scribble-svg-trail,
 .scribble-host:focus-visible > .scribble-svg .scribble-svg-trail,
 .group:hover .scribble-hover-group .scribble-svg-trail,
-.stats-card:hover .scribble-svg .scribble-svg-trail,
-.project-folder-carousel-card:focus-visible .scribble-svg .scribble-svg-trail,
-.project-folder:hover .project-folder-cta .scribble-svg-trail,
-.project-folder-carousel-card:focus-visible .project-folder-cta .scribble-svg-trail,
-.project-showcase-card:hover .scribble-hover-group .scribble-svg-trail,
-.project-showcase-card:focus-visible .scribble-hover-group .scribble-svg-trail,
-.project-detail-card:hover > .scribble-svg .scribble-svg-trail {
+.stats-card:hover .scribble-svg .scribble-svg-trail {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
 }
@@ -125,13 +113,7 @@
 .scribble-host:hover > .scribble-svg .scribble-svg-seal,
 .scribble-host:focus-visible > .scribble-svg .scribble-svg-seal,
 .group:hover .scribble-hover-group .scribble-svg-seal,
-.stats-card:hover .scribble-svg .scribble-svg-seal,
-.project-folder-carousel-card:focus-visible .scribble-svg .scribble-svg-seal,
-.project-folder:hover .project-folder-cta .scribble-svg-seal,
-.project-folder-carousel-card:focus-visible .project-folder-cta .scribble-svg-seal,
-.project-showcase-card:hover .scribble-hover-group .scribble-svg-seal,
-.project-showcase-card:focus-visible .scribble-hover-group .scribble-svg-seal,
-.project-detail-card:hover > .scribble-svg .scribble-svg-seal {
+.stats-card:hover .scribble-svg .scribble-svg-seal {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
 }

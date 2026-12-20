@@ -45,10 +45,10 @@
 }
 
 .project-showcase-artwork { overflow: hidden; background: var(--showcase-pop, #26effd); }
-.project-showcase-theme-0 { --showcase-pop: #26effd; --scribble-color: #ff6f91; }
-.project-showcase-theme-1 { --showcase-pop: #ffb84d; --scribble-color: #26effd; }
-.project-showcase-theme-2 { --showcase-pop: #ff6f91; --scribble-color: #fff2c6; }
-.project-showcase-theme-3 { --showcase-pop: #b7f5cf; --scribble-color: #9278ff; }
+.project-showcase-theme-0 { --showcase-pop: #26effd; }
+.project-showcase-theme-1 { --showcase-pop: #ffb84d; }
+.project-showcase-theme-2 { --showcase-pop: #ff6f91; }
+.project-showcase-theme-3 { --showcase-pop: #b7f5cf; }
 
 .project-showcase-artwork > img {
   position: absolute;
@@ -119,13 +119,12 @@
   text-align: right;
   box-shadow: 4px 4px 0 #082127;
   transform: rotate(-1.5deg);
-  transition: transform 250ms ease;
-  --scribble-color: #ffffff;
+  transition: transform 250ms ease, background-color 250ms ease;
 }
 
 .project-showcase-name span { margin-inline-start: 8px; }
 .project-showcase-card:hover .project-showcase-name,
-.project-showcase-card:focus-visible .project-showcase-name { transform: rotate(1deg) translateY(-4px); }
+.project-showcase-card:focus-visible .project-showcase-name { background: #fff; transform: rotate(1deg) translateY(-4px); }
 .project-showcase-card:hover,
 .project-showcase-card:focus-visible { border-radius: 25px !important; box-shadow: 5px 5px 0 #ff6f91; }
 
@@ -175,10 +174,10 @@
   pointer-events: none;
 }
 
-.project-folder-theme-0 { --folder-paper: #26effd; --folder-pop: #ffb84d; --scribble-color: #ffb84d; }
-.project-folder-theme-1 { --folder-paper: #fff2c6; --folder-pop: #ff6f91; --scribble-color: #ff6f91; }
-.project-folder-theme-2 { --folder-paper: #ff8fab; --folder-pop: #26effd; --scribble-color: #26effd; }
-.project-folder-theme-3 { --folder-paper: #b7f5cf; --folder-pop: #9278ff; --scribble-color: #9278ff; }
+.project-folder-theme-0 { --folder-paper: #26effd; --folder-pop: #ffb84d; }
+.project-folder-theme-1 { --folder-paper: #fff2c6; --folder-pop: #ff6f91; }
+.project-folder-theme-2 { --folder-paper: #ff8fab; --folder-pop: #26effd; }
+.project-folder-theme-3 { --folder-paper: #b7f5cf; --folder-pop: #9278ff; }
 
 .project-folder-index {
   position: absolute;
@@ -305,11 +304,10 @@
   font-size: 14px;
   font-weight: 900;
   transform: rotate(-2deg);
-  transition: transform 250ms ease, color 650ms ease;
-  --scribble-color: #ffffff;
+  transition: transform 250ms ease, background-color 250ms ease, color 250ms ease;
 }
 
-.project-folder-cta span { margin-inline-start: 5px; color: #26effd; font-size: 18px; transition: color 650ms ease; }
+.project-folder-cta span { margin-inline-start: 5px; color: #26effd; font-size: 18px; }
 
 .project-folder:hover,
 .project-folder-carousel-card:focus-visible .project-folder {
@@ -330,10 +328,7 @@
 .project-folder-carousel-card:focus-visible .project-folder-doodle { transform: rotate(35deg) scale(1.2); }
 
 .project-folder:hover .project-folder-cta,
-.project-folder-carousel-card:focus-visible .project-folder-cta { color: #082127; transform: rotate(2deg) translateY(-3px); }
-
-.project-folder:hover .project-folder-cta span,
-.project-folder-carousel-card:focus-visible .project-folder-cta span { color: #ff3f68; }
+.project-folder-carousel-card:focus-visible .project-folder-cta { background: #fff; color: #082127; transform: rotate(2deg) translateY(-3px); }
 
 .project-folder-carousel-card:focus-visible { outline: 3px solid #26effd; outline-offset: 7px; }
 
